@@ -1,0 +1,20 @@
+# Centralized path configuration for WLASL and project artifacts
+# I assume the WLASL repo sits one directory above this project root (../WLASL)
+
+wlasl:
+  root: "../WLASL/start_kit"
+  metadata_json: "../WLASL/start_kit/WLASL_v0.3.json"
+  splits:
+    wlasl100: "../WLASL/code/I3D/preprocess/nslt_100.json"
+    wlasl300: "../WLASL/code/I3D/preprocess/nslt_300.json"
+    wlasl1000: "../WLASL/code/I3D/preprocess/nslt_1000.json"
+    wlasl2000: "../WLASL/code/I3D/preprocess/nslt_2000.json"
+  raw_videos_dir: "../WLASL/start_kit/raw_videos"
+  raw_videos_mp4_dir: "../WLASL/start_kit/raw_videos_mp4"
+  videos_dir: "../WLASL/start_kit/videos"
+
+project:
+  interim_dir: "data/interim"
+  manifest_csv: "data/interim/wlasl100_manifest.csv"
+  landmarks_dir: "data/interim/landmarks"
+  model_path: "models/holistic_landmarker.task"

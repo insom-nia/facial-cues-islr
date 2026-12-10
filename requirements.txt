@@ -1,0 +1,7 @@
+mediapipe==0.10.33
+numpy
+pandas
+pyyaml
+tqdm
+pytest
+yt-dlp
