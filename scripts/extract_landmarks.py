@@ -26,7 +26,6 @@ MODEL_PATH = PATHS["project"]["model_path"]
 
 import argparse
 import urllib.request
-from pathlib import Path
 
 import cv2
 import mediapipe as mp
@@ -39,7 +38,6 @@ MODEL_URL = (
     "https://storage.googleapis.com/mediapipe-models/"
     "holistic_landmarker/float16/latest/holistic_landmarker.task"
 )
-MODEL_PATH = Path("models/holistic_landmarker.task")
 
 # Expected landmark counts per component. The smoke test raises an error if
 # the model returns a different number.
@@ -156,15 +154,14 @@ def extract_video(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("source", type=Path, nargs="?", default=None, help="a video file or a folder of videos")
-    parser.add_argument("--manifest", type=Path, default=PATHS["project"]["manifest_csv"], help="CSV manifest path")
-    parser.add_argument("--out", type=Path, default=PATHS["project"]["landmarks_dir"])
+    parser.add_argument("--manifest", type=Path, default=None, help="CSV manifest path")    parser.add_argument("--out", type=Path, default=PATHS["project"]["landmarks_dir"])
     parser.add_argument("--max-frames", type=int, default=None, help="stop after N frames per video")
     parser.add_argument("--limit", type=int, default=None, help="process only the first N items (for smoke tests)")
     parser.add_argument("--overwrite", action="store_true", help="re-extract existing outputs")
     args = parser.parse_args()
 
     if args.manifest is None and args.source is None:
-        raise SystemExit("Provide either a positional `source` path or `--manifest <csv>`.")
+        args.manifest = PATHS["project"]["manifest_csv"]
 
     model_path = ensure_model()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -186,7 +183,8 @@ def main() -> None:
 
     failed: list[str] = []
     for i, (item_id, video, f_start, f_end) in enumerate(items, start=1):
-        target = args.out / f"{item_id}.npz"
+        suffix = f"_first{args.max_frames}" if args.max_frames is not None else ""
+        target = args.out / f"{item_id}{suffix}.npz"
         if target.exists() and not args.overwrite:
             print(f"[{i}/{len(items)}] skip {item_id} (already extracted)")
             continue
