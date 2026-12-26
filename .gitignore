@@ -8,3 +8,5 @@ data/interim/
 models/
 *.task
 *.npz
+results/
+*.tmp

@@ -1,0 +1,18 @@
+# Experiment settings. Fix these BEFORE looking at test results.
+extraction:
+  crop_to_bbox: false     # decide with scripts/check_landmarks.py, then keep fixed
+  crop_margin: 0.15       # fraction of bbox width/height added on each side
+
+training:
+  seeds: [0, 1, 2, 3, 4]
+  num_frames: 64
+  batch_size: 32
+  epochs: 150
+  patience: 30            # early stopping on validation accuracy
+  lr: 0.0005
+  weight_decay: 0.05
+  label_smoothing: 0.1
+  d_model: 128
+  heads: 4
+  layers: 3
+  dropout: 0.3

@@ -10,11 +10,5 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 New-Item -ItemType Directory -Force data\raw, data\interim, models
 
-# Build WLASL100 manifest from local WLASL repo (configured in paths.yaml)
-python scripts\build_wlasl_manifest.py --already-trimmed
-
-# Smoke test landmark extraction on 10 clips
-python scripts\extract_landmarks.py --limit 10
-
-# Full landmark extraction across all available WLASL100 clips
-python scripts\extract_landmarks.py
+# Run everything (rerun after adding the missing videos to ..\WLASL\start_kit\videos)
+powershell -ExecutionPolicy Bypass -File .\run_pipeline.ps1

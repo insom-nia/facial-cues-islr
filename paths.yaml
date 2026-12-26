@@ -18,3 +18,5 @@ project:
   manifest_csv: "data/interim/wlasl100_manifest.csv"
   landmarks_dir: "data/interim/landmarks"
   model_path: "models/holistic_landmarker.task"
+  results_dir: "results"
+  categories_csv: "docs/sign_categories.csv"
